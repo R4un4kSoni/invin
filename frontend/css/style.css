@@ -1,0 +1,53 @@
+:root{
+      --bg: #FFF9F2;
+      --ink: #1A1A1A;
+      --lime: #C6F135;
+      --pink: #FF6FB1;
+      --blue: #5B8CFF;
+      --yellow: #FFE36E;
+      --purple: #B69CFF;
+      --mint: #7EE8C7;
+      --orange: #FF9A62;
+      --card: #FFFFFF;
+      --border: 3px solid #1A1A1A;
+      --shadow: 6px 6px 0 #1A1A1A;
+      --shadow-sm: 4px 4px 0 #1A1A1A;
+      --radius: 22px;
+}
+
+*{
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image: radial-gradient(#1a1a1a18 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
+}
+
+img{
+    max-width: 100%;
+    display: block;
+}
+
+a{
+    color: inherit;
+    text-decoration: none;
+}
+
+button{
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
