@@ -227,3 +227,173 @@ button{
     font-size: 0.8rem;
     flex-shrink: 0;
 }
+
+    /* Hero visual card */
+    .hero-visual {
+      position: relative;
+      padding: 20px;
+    }
+    .app-card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 28px;
+      box-shadow: 10px 10px 0 var(--ink);
+      padding: 22px;
+      transform: rotate(1.5deg);
+      position: relative;
+    }
+    .app-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed #ddd;
+    }
+    .app-card-top .dots {
+      display: flex; gap: 7px;
+    }
+    .app-card-top .dots span {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+    }
+    .app-card-top .dots span:nth-child(1) { background: #FF7A7A; }
+    .app-card-top .dots span:nth-child(2) { background: #FFD66B; }
+    .app-card-top .dots span:nth-child(3) { background: #7AE7C7; }
+    .app-card-title {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      background: #F6F6F6;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 2px solid #eee;
+    }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .mini-stat {
+      padding: 14px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      text-align: center;
+    }
+    .mini-stat:nth-child(1) { background: #FFF0F6; }
+    .mini-stat:nth-child(2) { background: #F0F5FF; }
+    .mini-stat:nth-child(3) { background: #F4FFE5; }
+    .mini-stat .num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+      display: block;
+    }
+    .mini-stat .lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #555;
+      margin-top: 4px;
+      display: block;
+    }
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 150px;
+      padding: 16px 14px 10px;
+      background: #FBFAF7;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .mini-bars .bar-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .mini-bars .bar {
+      width: 100%;
+      border: 2px solid var(--ink);
+      border-radius: 8px 8px 4px 4px;
+      min-height: 10px;
+      transition: height 0.4s ease;
+    }
+    .mini-bars .bar-wrap span {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #666;
+    }
+    .mini-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .mini-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #FAFAFA;
+      border: 2px solid #eee;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .mini-list .pill {
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+    }
+    .pill-green { background: #D9F99D; }
+    .pill-pink { background: #FFD6E8; }
+    .pill-blue { background: #DCE7FF; }
+
+    .float-sticker {
+      position: absolute;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      z-index: 2;
+    }
+    .float-a {
+      top: -10px;
+      right: 10px;
+      background: var(--yellow);
+      padding: 10px 16px;
+      border-radius: 14px;
+      transform: rotate(8deg);
+      font-size: 0.95rem;
+    }
+    .float-b {
+      bottom: 30px;
+      left: -10px;
+      background: var(--pink);
+      color: #1a1a1a;
+      padding: 10px 16px;
+      border-radius: 999px;
+      transform: rotate(-8deg);
+      font-size: 0.9rem;
+    }
+    .float-c {
+      top: 45%;
+      right: -18px;
+      background: var(--mint);
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      transform: rotate(12deg);
+    }
