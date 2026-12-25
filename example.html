@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invin — New way to manage your Inventory</title>
+  <meta name="description" content="Invin is a smart, free, local-first way to manage and store your stock. No sign-in required. Built-in graphs and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFF9F0;
+      --ink: #1A1A1A;
+      --lime: #C6F806;
+      --pink: #FF5CA8;
+      --blue: #4D7CFE;
+      --orange: #FF8A3D;
+      --purple: #A86BFA;
+      --yellow: #FFE66D;
+      --mint: #7AE7C7;
+      --cream: #FFF3E0;
+      --white: #FFFFFF;
+      --radius: 22px;
+      --border: 3px solid #1A1A1A;
+      --shadow: 6px 6px 0 #1A1A1A;
+      --shadow-sm: 4px 4px 0 #1A1A1A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: radial-gradient(#1a1a1a18 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+
+    .container {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* Utility stickers */
+    .sticker {
+      display: inline-block;
+      padding: 8px 16px;
+      border: var(--border);
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-sm);
+      background: var(--yellow);
+      transform: rotate(-2deg);
+      white-space: nowrap;
+    }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .section-label .dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: var(--pink);
+      display: inline-block;
+    }
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+    }
+    .section-title .highlight {
+      position: relative;
+      display: inline-block;
+      z-index: 0;
+    }
+    .section-title .highlight::after {
+      content: '';
+      position: absolute;
+      left: -4px; right: -4px;
+      bottom: 6px; height: 0.45em;
+      background: var(--lime);
+      z-index: -1;
+      border-radius: 4px;
+      transform: rotate(-1deg);
+    }
+    .section-lead {
+      font-size: 1.1rem;
+      max-width: 640px;
+      color: #333;
+      margin-bottom: 32px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 14px;
+      border: var(--border);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      text-decoration: none;
+    }
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 #1A1A1A;
+    }
+    .btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 #1A1A1A;
+    }
+    .btn-primary { background: var(--lime); }
+    .btn-secondary { background: var(--white); }
+    .btn-pink { background: var(--pink); color: #1a1a1a; }
+
+    /* NAV */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 249, 240, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--ink);
+    }
+    .nav-inner {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px 0;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+    }
+    .logo-mark {
+      width: 42px; height: 42px;
+      background: var(--lime);
+      border: var(--border);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      box-shadow: 3px 3px 0 var(--ink);
+      font-size: 1.2rem;
+      transform: rotate(-6deg);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+    }
+    .nav-links a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 5px;
+      text-decoration-color: var(--pink);
+    }
+    .nav-cta {
+      padding: 10px 20px;
+      font-size: 0.95rem;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--yellow);
+      border: var(--border);
+      border-radius: 10px;
+      width: 46px; height: 46px;
+      font-size: 1.4rem;
+      line-height: 1;
+      box-shadow: 3px 3px 0 var(--ink);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 72px 0 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-badge {
+      margin-bottom: 20px;
+      background: var(--mint);
+      transform: rotate(-2deg);
+    }
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.8rem, 6.5vw, 4.8rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+      max-width: 760px;
+    }
+    .hero h1 .scribble {
+      color: var(--blue);
+      position: relative;
+      display: inline-block;
+    }
+    .hero h1 .scribble svg {
+      position: absolute;
+      left: -2%;
+      bottom: -10px;
+      width: 104%;
+      height: 18px;
+      z-index: -1;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 560px;
+      color: #333;
+      margin-bottom: 30px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .hero-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+    .hero-notes span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-notes .check {
+      width: 22px; height: 22px;
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    /* Hero visual card */
+    .hero-visual {
+      position: relative;
+      padding: 20px;
+    }
+    .app-card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 28px;
+      box-shadow: 10px 10px 0 var(--ink);
+      padding: 22px;
+      transform: rotate(1.5deg);
+      position: relative;
+    }
+    .app-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed #ddd;
+    }
+    .app-card-top .dots {
+      display: flex; gap: 7px;
+    }
+    .app-card-top .dots span {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+    }
+    .app-card-top .dots span:nth-child(1) { background: #FF7A7A; }
+    .app-card-top .dots span:nth-child(2) { background: #FFD66B; }
+    .app-card-top .dots span:nth-child(3) { background: #7AE7C7; }
+    .app-card-title {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      background: #F6F6F6;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 2px solid #eee;
+    }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .mini-stat {
+      padding: 14px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      text-align: center;
+    }
+    .mini-stat:nth-child(1) { background: #FFF0F6; }
+    .mini-stat:nth-child(2) { background: #F0F5FF; }
+    .mini-stat:nth-child(3) { background: #F4FFE5; }
+    .mini-stat .num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+      display: block;
+    }
+    .mini-stat .lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #555;
+      margin-top: 4px;
+      display: block;
+    }
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 150px;
+      padding: 16px 14px 10px;
+      background: #FBFAF7;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .mini-bars .bar-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .mini-bars .bar {
+      width: 100%;
+      border: 2px solid var(--ink);
+      border-radius: 8px 8px 4px 4px;
+      min-height: 10px;
+      transition: height 0.4s ease;
+    }
+    .mini-bars .bar-wrap span {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #666;
+    }
+    .mini-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .mini-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #FAFAFA;
+      border: 2px solid #eee;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .mini-list .pill {
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+    }
+    .pill-green { background: #D9F99D; }
+    .pill-pink { background: #FFD6E8; }
+    .pill-blue { background: #DCE7FF; }
+
+    .float-sticker {
+      position: absolute;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      z-index: 2;
+    }
+    .float-a {
+      top: -10px;
+      right: 10px;
+      background: var(--yellow);
+      padding: 10px 16px;
+      border-radius: 14px;
+      transform: rotate(8deg);
+      font-size: 0.95rem;
+    }
+    .float-b {
+      bottom: 30px;
+      left: -10px;
+      background: var(--pink);
+      color: #1a1a1a;
+      padding: 10px 16px;
+      border-radius: 999px;
+      transform: rotate(-8deg);
+      font-size: 0.9rem;
+    }
+    .float-c {
+      top: 45%;
+      right: -18px;
+      background: var(--mint);
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      transform: rotate(12deg);
+    }
+
+    /* MARQUEE */
+    .marquee {
+      border-top: var(--border);
+      border-bottom: var(--border);
+      background: var(--lime);
+      padding: 16px 0;
+      overflow: hidden;
+      transform: rotate(-1deg) scale(1.02);
+      margin: 20px 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      white-space: nowrap;
+      animation: scroll 22s linear infinite;
+      width: max-content;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .marquee-track .star { color: var(--pink); font-size: 1.4rem; }
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 80px 0;
+      position: relative;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+      min-height: 340px;
+    }
+    .about-card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 32px;
+      position: relative;
+    }
+    .about-card.pink { background: #FFF0F7; transform: rotate(-2deg); }
+    .about-card .big-emoji {
+      font-size: 3.4rem;
+      line-height: 1;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .about-card h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .about-card p { color: #3a3a3a; font-size: 1.02rem; }
+    .about-badge-float {
+      position: absolute;
+      bottom: -18px;
+      right: 20px;
+      background: var(--blue);
+      color: #fff;
+      padding: 12px 20px;
+      border: var(--border);
+      border-radius: 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      transform: rotate(4deg);
+    }
+    .perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .perk {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .perk .icon {
+      width: 32px; height: 32px;
+      border-radius: 9px;
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    /* FEATURES */
+    .features {
+      padding: 70px 0;
+    }
+    .features-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: 26px;
+    }
+    .feature-card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease;
+      min-height: 100%;
+    }
+    .feature-card:hover { transform: translateY(-4px) rotate(-0.5deg); }
+    .feature-card:nth-child(1) { background: #FFF7D6; }
+    .feature-card:nth-child(2) { background: #EEF4FF; }
+    .feature-card:nth-child(3) { background: #FFF0F6; }
+    .feature-card:nth-child(4) { background: #EDFFF7; }
+    .feature-icon {
+      width: 58px; height: 58px;
+      border-radius: 16px;
+      border: var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      margin-bottom: 18px;
+      box-shadow: 3px 3px 0 var(--ink);
+      background: var(--white);
+    }
+    .feature-card h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      color: #3f3f3f;
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    /* DEMO */
+    .demo {
+      padding: 70px 0;
+    }
+    .demo-wrap {
+      background: #F3EEFF;
+      border: var(--border);
+      border-radius: 32px;
+      padding: 36px;
+      box-shadow: 8px 8px 0 var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+    .demo-wrap::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 180px; height: 180px;
+      background: var(--yellow);
+      border: var(--border);
+      border-radius: 50%;
+      opacity: 0.7;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: stretch;
+      position: relative;
+    }
+    .demo-panel {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .demo-panel h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+    .demo-panel .sub {
+      color: #555;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+    .demo-form {
+      display: grid;
+      grid-template-columns: 1fr 110px auto;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      font: inherit;
+      font-size: 0.95rem;
+      background: #FFFCF7;
+      outline: none;
+      min-width: 0;
+    }
+    .field input:focus {
+      box-shadow: 0 0 0 4px rgba(77, 124, 254, 0.15);
+      border-color: var(--blue);
+    }
+    .btn-add {
+      padding: 12px 18px;
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      box-shadow: 3px 3px 0 var(--ink);
+      white-space: nowrap;
+      height: 48px;
+    }
+    .btn-add:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+    .btn-add:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+    .inventory-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 280px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+    .inventory-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: #FAFAFA;
+      border: 2px solid #E8E8E8;
+      border-radius: 12px;
+    }
+    .inventory-item .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .inventory-item .swatch {
+      width: 14px; height: 14px;
+      border-radius: 5px;
+      border: 2px solid var(--ink);
+      flex-shrink: 0;
+    }
+    .inventory-item .name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .inventory-item .right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .inventory-item .qty {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      background: #F0F0F0;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      min-width: 44px;
+      text-align: center;
+    }
+    .del-btn {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      border: 2px solid #e0e0e0;
+      background: #fff;
+      color: #888;
+      font-size: 1rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+    }
+    .del-btn:hover { background: #FFEAEA; color: #E04848; border-color: #F2BABA; }
+    .empty-state {
+      padding: 26px 16px;
+      text-align: center;
+      color: #777;
+      font-size: 0.95rem;
+      border: 2px dashed #ddd;
+      border-radius: 14px;
+      background: #FCFCFC;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #555;
+    }
+    .chart-legend span {
+      width: 12px; height: 12px;
+      background: var(--blue);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .chart-wrap {
+      width: 100%;
+      height: 300px;
+      border: 2px solid #eee;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #FCFCFF 0%, #F7F7FF 100%);
+      padding: 10px;
+      margin-bottom: 14px;
+    }
+    .chart-wrap canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+    .demo-note {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.88rem;
+      color: #555;
+      background: #FFFBEA;
+      border: 2px solid #F0E3A0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      line-height: 1.55;
+    }
+    .demo-note .nicon { font-size: 1rem; line-height: 1.4; }
+
+    /* RIKO STUDIO */
+    .studio {
+      padding: 70px 0;
+    }
+    .studio-card {
+      background: var(--ink);
+      color: #F7F4EE;
+      border: 3px solid var(--ink);
+      border-radius: 32px;
+      padding: 44px;
+      box-shadow: 10px 10px 0 var(--pink);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 30px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .studio-card::after {
+      content: '';
+      position: absolute;
+      right: -40px; top: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      border: 3px solid #444;
+      background: transparent;
+    }
+    .studio-card::before {
+      content: '';
+      position: absolute;
+      right: 70px; bottom: -50px;
+      width: 130px; height: 130px;
+      border-radius: 28px;
+      border: 3px solid #444;
+      transform: rotate(15deg);
+    }
+    .studio-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+    .studio-card h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+      color: #FFF9F0;
+    }
+    .studio-card h2 .name {
+      color: var(--yellow);
+      position: relative;
+    }
+    .studio-card p {
+      color: #D8D4CC;
+      font-size: 1.05rem;
+      max-width: 600px;
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+    .studio-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .studio-pill {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 2px solid #555;
+      color: #F0ECE6;
+      font-weight: 600;
+      font-size: 0.88rem;
+      background: rgba(255,255,255,0.04);
+    }
+    .studio-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      min-height: 260px;
+    }
+    .studio-badge {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--ink);
+      border: 4px solid #F7F4EE;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transform: rotate(-8deg);
+      box-shadow: 8px 8px 0 rgba(255,92,168,0.7);
+      position: relative;
+      z-index: 1;
+    }
+    .studio-badge .small {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 4px;
+    }
+    .studio-badge .big {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 3rem;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+    .studio-badge .tag {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .studio-spark {
+      position: absolute;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 3px solid #F7F4EE;
+      z-index: 2;
+    }
+    .spark-a {
+      top: 10px; left: 10px;
+      background: var(--pink);
+      color: var(--ink);
+      transform: rotate(-10deg);
+    }
+    .spark-b {
+      bottom: 10px; right: 10px;
+      background: var(--blue);
+      color: #fff;
+      transform: rotate(8deg);
+    }
+
+    /* CONTACT */
+    .contact {
+      padding: 70px 0 90px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .contact-info {
+      background: var(--mint);
+      border: var(--border);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+    .contact-info h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .contact-info p {
+      color: #2f3a36;
+      margin-bottom: 24px;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-top: 2px dashed rgba(26,26,26,0.2);
+    }
+    .contact-detail:first-of-type { border-top: 0; padding-top: 0; }
+    .contact-detail .cicon {
+      width: 44px; height: 44px;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail .ctext span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #446055;
+      margin-bottom: 2px;
+    }
+    .contact-detail .ctext a,
+    .contact-detail .ctext p {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      margin: 0;
+      word-break: break-word;
+    }
+    .contact-detail .ctext a:hover { text-decoration: underline; }
+
+    .contact-form-wrap {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .contact-form .field.full { grid-column: span 2; }
+    .contact-form label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      font: inherit;
+      font-size: 0.96rem;
+      background: #FFFCF8;
+      outline: none;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(77, 124, 254, 0.12);
+    }
+    .contact-form textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+    .form-actions {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .form-hint {
+      font-size: 0.85rem;
+      color: #666;
+    }
+    .form-status {
+      grid-column: span 2;
+      display: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      font-weight: 600;
+      font-size: 0.92rem;
+      background: #F0FFE8;
+    }
+    .form-status.show { display: block; }
+
+    /* FOOTER */
+    .footer {
+      padding: 28px 0 40px;
+      border-top: var(--border);
+      background: #FFF6E8;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .footer-brand .logo { font-size: 1.5rem; }
+    .footer-brand .logo-mark { width: 36px; height: 36px; font-size: 1rem; }
+    .footer-tag {
+      color: #555;
+      font-size: 0.92rem;
+      padding-left: 14px;
+      border-left: 2px solid #ddd;
+    }
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      list-style: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .footer-copy {
+      font-size: 0.88rem;
+      color: #666;
+    }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .demo-grid { grid-template-columns: 1fr; }
+      .studio-card { grid-template-columns: 1fr; padding: 34px; }
+      .studio-visual { min-height: 220px; order: -1; }
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+      .hero-visual { max-width: 640px; margin: 10px auto 0; width: 100%; }
+      .float-b { left: 0; }
+      .float-c { right: 0; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 3px);
+        left: 0; right: 0;
+        background: #FFF9F0;
+        border-bottom: 3px solid var(--ink);
+        padding: 18px 24px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        box-shadow: 0 10px 0 rgba(0,0,0,0.04);
+      }
+      .nav-links.open { display: flex; }
+      .nav-cta-wrap { display: none; }
+      .nav-links .mobile-cta { display: inline-flex; margin-top: 8px; }
+    }
+    @media (min-width: 861px) {
+      .nav-links .mobile-cta { display: none; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(1120px, calc(100% - 40px)); }
+      .features-grid { grid-template-columns: 1fr; }
+      .demo-wrap { padding: 22px; }
+      .demo-form { grid-template-columns: 1fr; }
+      .btn-add { width: 100%; }
+      .contact-form { grid-template-columns: 1fr; }
+      .contact-form .field.full,
+      .form-actions,
+      .form-status { grid-column: span 1; }
+      .mini-stats { grid-template-columns: 1fr; }
+      .app-card { transform: rotate(0deg); }
+      .float-a { top: -8px; right: 0; font-size: 0.82rem; }
+      .float-c { display: none; }
+      .studio-badge { width: 200px; height: 200px; }
+      .studio-badge .big { font-size: 2.5rem; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-tag { border-left: 0; padding-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .marquee-track { animation: none; }
+      .btn, .feature-card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#home" aria-label="Invin home">
+        <span class="logo-mark" aria-hidden="true">📦</span>
+        <span>Invin</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#demo">Try it</a></li>
+        <li><a href="#studio">Riko Studio</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="mobile-cta"><a class="btn btn-primary" href="#demo">Try the demo</a></li>
+      </ul>
+
+      <div class="nav-cta-wrap">
+        <a class="btn btn-primary nav-cta" href="#demo">Try it free ✨</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="sticker hero-badge">✨ your stock, but make it smart</span>
+        <h1>
+          New way to manage your
+          <span class="scribble">Inventory
+            <svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M3 14 C 50 6, 90 20, 140 12 S 230 4, 297 12" fill="none" stroke="#FF5CA8" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </span>.
+        </h1>
+        <p>Smart way to manage and store your stock. Built-in graphs, zero fuss, and everything stays right on your device.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">Start organizing →</a>
+          <a class="btn btn-secondary" href="#features">See features</a>
+        </div>
+
+        <div class="hero-notes">
+          <span><span class="check">✓</span> No sign-in required</span>
+          <span><span class="check">✓</span> Stored on your device</span>
+          <span><span class="check">✓</span> 100% free</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Preview of the Invin inventory dashboard">
+        <div class="float-sticker float-a">100% FREE 🎉</div>
+        <div class="float-sticker float-b">no login, ever</div>
+        <div class="float-sticker float-c">📈</div>
+
+        <div class="app-card">
+          <div class="app-card-top">
+            <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="app-card-title">my stock ✦</div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <span class="num">128</span>
+              <span class="lbl">Items</span>
+            </div>
+            <div class="mini-stat">
+              <span class="num">12</span>
+              <span class="lbl">Categories</span>
+            </div>
+            <div class="mini-stat">
+              <span class="num">0</span>
+              <span class="lbl">Sign-ins</span>
+            </div>
+          </div>
+
+          <div class="mini-bars" aria-hidden="true">
+            <div class="bar-wrap"><div class="bar" style="height:45%; background:#FF8A3D;"></div><span>Mon</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:72%; background:#4D7CFE;"></div><span>Tue</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:58%; background:#FF5CA8;"></div><span>Wed</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:88%; background:#C6F806;"></div><span>Thu</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:64%; background:#A86BFA;"></div><span>Fri</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:92%; background:#7AE7C7;"></div><span>Sat</span></div>
+          </div>
+
+          <ul class="mini-list">
+            <li><span>🧃 Juice boxes</span><span class="pill pill-green">In stock</span></li>
+            <li><span>🧢 Caps</span><span class="pill pill-pink">Low stock</span></li>
+            <li><span>📒 Notebooks</span><span class="pill pill-blue">Restocked</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>NO SIGN IN</span><span class="star">✦</span>
+      <span>100% FREE</span><span class="star">✦</span>
+      <span>LOCAL STORAGE</span><span class="star">✦</span>
+      <span>BUILT-IN GRAPHS</span><span class="star">✦</span>
+      <span>MANAGE YOUR STOCK</span><span class="star">✦</span>
+      <span>MADE BY RIKO STUDIO</span><span class="star">✦</span>
+      <span>NO SIGN IN</span><span class="star">✦</span>
+      <span>100% FREE</span><span class="star">✦</span>
+      <span>LOCAL STORAGE</span><span class="star">✦</span>
+      <span>BUILT-IN GRAPHS</span><span class="star">✦</span>
+      <span>MANAGE YOUR STOCK</span><span class="star">✦</span>
+      <span>MADE BY RIKO STUDIO</span><span class="star">✦</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <div class="about-card pink">
+          <span class="big-emoji">🗂️</span>
+          <h3>Your inventory, your device, your rules.</h3>
+          <p>Invin keeps things simple. Add your stock, track what you have, and see it all at a glance &mdash; without accounts, cloud headaches, or a price tag.</p>
+        </div>
+        <div class="about-badge-float">local-first, always 💾</div>
+      </div>
+
+      <div class="about-copy">
+        <p class="section-label"><span class="dot"></span> About Invin</p>
+        <h2 class="section-title">A <span class="highlight">smart way</span> to store your stock.</h2>
+        <p class="section-lead">
+          Invin is the chill, no-nonsense inventory manager. It's built to help you keep track of your stuff with built-in graphs and handy features &mdash; all for free, right in your browser.
+        </p>
+
+        <div class="perks">
+          <div class="perk">
+            <span class="icon" style="background:#FFE9A8;">🔓</span>
+            No sign-in required
+          </div>
+          <div class="perk">
+            <span class="icon" style="background:#DCE7FF;">💾</span>
+            Data stored locally
+          </div>
+          <div class="perk">
+            <span class="icon" style="background:#D9F99D;">💸</span>
+            100% free
+          </div>
+          <div class="perk">
+            <span class="icon" style="background:#FFD6E8;">📊</span>
+            Built-in graphs
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="features-header">
+        <div>
+          <p class="section-label"><span class="dot" style="background:var(--blue);"></span> Features</p>
+          <h2 class="section-title">Everything you need. <span class="highlight">Nothing you don't.</span></h2>
+          <p class="section-lead">Simple tools that make managing stock feel less like a chore and more like a flex.</p>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon">💾</div>
+          <h3>Local-first storage</h3>
+          <p>Your data lives in your browser's local storage. No accounts, no servers, no weird stuff. It's yours.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Built-in graphs</h3>
+          <p>See your stock at a glance with clean, built-in charts. Spot what's low and what's popping, instantly.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Stupidly simple</h3>
+          <p>Add, update, and track items in seconds. No learning curve, no clutter &mdash; just the good stuff.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🫶</div>
+          <h3>Free forever</h3>
+          <p>100% free. No paywalls, no "premium" traps, no sign-up wall. Just open it and get to work.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="demo" id="demo">
+    <div class="container">
+      <p class="section-label"><span class="dot" style="background:var(--orange);"></span> Try it out</p>
+      <h2 class="section-title">A tiny taste of <span class="highlight">Invin.</span></h2>
+      <p class="section-lead">Add a few items below. It saves to your browser automatically &mdash; no sign-in, no cloud, just local magic.</p>
+
+      <div class="demo-wrap">
+        <div class="demo-grid">
+          <div class="demo-panel">
+            <h3>Your stock</h3>
+            <p class="sub">Add items and watch the graph update in real time.</p>
+
+            <form class="demo-form" id="itemForm">
+              <div class="field">
+                <label for="itemName">Item name</label>
+                <input id="itemName" type="text" placeholder="e.g. Sneakers" maxlength="28" required />
+              </div>
+              <div class="field">
+                <label for="itemQty">Quantity</label>
+                <input id="itemQty" type="number" min="1" max="999" value="10" required />
+              </div>
+              <button type="submit" class="btn-add">+ Add</button>
+            </form>
+
+            <ul class="inventory-list" id="inventoryList" aria-live="polite"></ul>
+          </div>
+
+          <div class="demo-panel">
+            <div class="chart-header">
+              <div>
+                <h3>Stock overview</h3>
+                <p class="sub" style="margin-bottom:0;">A built-in graph of your items.</p>
+              </div>
+              <div class="chart-legend"><span></span> Quantity</div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="stockChart" aria-label="Bar chart showing item quantities" role="img"></canvas>
+            </div>
+            <div class="demo-note">
+              <span class="nicon">💡</span>
+              <p><strong>Local storage demo:</strong> Your items are saved in this browser. Refresh the page &mdash; they'll still be here. No account needed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIKO STUDIO -->
+  <section class="studio" id="studio">
+    <div class="container">
+      <div class="studio-card">
+        <div class="studio-copy">
+          <p class="studio-label">✦ The team behind it</p>
+          <h2>Built with love by <span class="name">Riko Studio.</span></h2>
+          <p>
+            Invin is a project under Riko Studio &mdash; a creative crew that loves making useful things feel fun. We believe good tools don't have to be boring, complicated, or expensive. So we made one that isn't.
+          </p>
+          <div class="studio-pill-row">
+            <span class="studio-pill">🎨 Creative builds</span>
+            <span class="studio-pill">🛠️ Useful products</span>
+            <span class="studio-pill">✨ Good vibes</span>
+          </div>
+        </div>
+
+        <div class="studio-visual">
+          <div class="studio-spark spark-a">made with care</div>
+          <div class="studio-badge">
+            <span class="small">A project by</span>
+            <span class="big">Riko<br/>Studio</span>
+            <span class="tag">est. for the makers</span>
+          </div>
+          <div class="studio-spark spark-b">for the makers ✦</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <p class="section-label"><span class="dot" style="background:var(--mint);"></span> Contact</p>
+      <h2 class="section-title">Got a question? <span class="highlight">Let's talk.</span></h2>
+      <p class="section-lead">Ideas, feedback, or just want to say hi? Drop a message &mdash; we'd love to hear from you.</p>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Say hello to Riko Studio 👋</h3>
+          <p>We're always down to hear what you're building, what you need, or how Invin can be better for you.</p>
+
+          <div class="contact-detail">
+            <div class="cicon">📧</div>
+            <div class="ctext">
+              <span>Email</span>
+              <a href="mailto:hello@rikostudio.com">hello@rikostudio.com</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="cicon">📍</div>
+            <div class="ctext">
+              <span>Studio</span>
+              <p>Riko Studio, building on the internet</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="cicon">💬</div>
+            <div class="ctext">
+              <span>Social</span>
+              <p>@rikostudio</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <form class="contact-form" id="contactForm">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" placeholder="Alex" required />
+            </div>
+            <div class="field">
+              <label for="email">Your email</label>
+              <input id="email" name="email" type="email" placeholder="alex@email.com" required />
+            </div>
+            <div class="field full">
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="What's this about?" />
+            </div>
+            <div class="field full">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us what's on your mind..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-pink">Send message 💌</button>
+              <span class="form-hint">This opens your email app with the message.</span>
+            </div>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo" aria-label="Invin">
+          <span class="logo-mark" aria-hidden="true">📦</span>
+          <span>Invin</span>
+        </div>
+        <span class="footer-tag">A project under Riko Studio</span>
+      </div>
+
+      <div class="footer-right">
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <p class="footer-copy">© <span id="year"></span> Invin. Made with ☕ &amp; chaos.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- Mobile nav ----------
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '✕' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    // ---------- Inventory demo (localStorage) ----------
+    const STORAGE_KEY = 'invin-demo-items';
+    const defaultItems = [
+      { id: uid(), name: 'Sneakers', qty: 24, color: '#FF8A3D' },
+      { id: uid(), name: 'Hoodies', qty: 15, color: '#4D7CFE' },
+      { id: uid(), name: 'Stickers', qty: 42, color: '#FF5CA8' },
+      { id: uid(), name: 'Water bottles', qty: 18, color: '#7AE7C7' },
+      { id: uid(), name: 'Notebooks', qty: 31, color: '#A86BFA' }
+    ];
+
+    const palette = ['#FF8A3D', '#4D7CFE', '#FF5CA8', '#C6F806', '#A86BFA', '#7AE7C7', '#FFE66D', '#FF7A7A'];
+    let items = loadItems();
+
+    const itemForm = document.getElementById('itemForm');
+    const itemName = document.getElementById('itemName');
+    const itemQty = document.getElementById('itemQty');
+    const inventoryList = document.getElementById('inventoryList');
+    const chartCanvas = document.getElementById('stockChart');
+
+    function uid() {
+      return 'id-' + Math.random().toString(36).slice(2, 10);
+    }
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultItems.slice();
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) {
+          return parsed
+            .filter(it => it && typeof it.name === 'string')
+            .map((it, i) => ({
+              id: it.id || uid(),
+              name: String(it.name).slice(0, 28),
+              qty: Math.max(1, Math.min(999, Number(it.qty) || 1)),
+              color: it.color || palette[i % palette.length]
+            }));
+        }
+        return defaultItems.slice();
+      } catch (e) {
+        return defaultItems.slice();
+      }
+    }
+
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {
+        // localStorage may be unavailable; the demo still works in-memory
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderList() {
+      if (!items.length) {
+        inventoryList.innerHTML = '<li class="empty-state">No items yet. Add your first one above! ✨</li>';
+        return;
+      }
+
+      inventoryList.innerHTML = items.map(item => `
+        <li class="inventory-item">
+          <div class="left">
+            <span class="swatch" style="background:${item.color}"></span>
+            <span class="name" title="${escapeHTML(item.name)}">${escapeHTML(item.name)}</span>
+          </div>
+          <div class="right">
+            <span class="qty">${item.qty}</span>
+            <button class="del-btn" type="button" aria-label="Remove ${escapeHTML(item.name)}" data-id="${item.id}">✕</button>
+          </div>
+        </li>
+      `).join('');
+    }
+
+    function renderChart() {
+      const ctx = chartCanvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = chartCanvas.getBoundingClientRect();
+      const width = Math.max(300, Math.floor(rect.width));
+      const height = Math.max(220, Math.floor(rect.height));
+
+      chartCanvas.width = Math.floor(width * dpr);
+      chartCanvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      const padding = { top: 20, right: 20, bottom: 42, left: 42 };
+      const innerW = width - padding.left - padding.right;
+      const innerH = height - padding.top - padding.bottom;
+
+      // Background grid
+      ctx.strokeStyle = '#E7E7EF';
+      ctx.lineWidth = 1;
+      ctx.fillStyle = '#777';
+      ctx.font = '12px DM Sans, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+
+      const maxQty = Math.max(10, ...items.map(i => i.qty));
+      const niceMax = Math.ceil(maxQty / 5) * 5;
+      const ticks = 5;
+
+      for (let i = 0; i <= ticks; i++) {
+        const value = Math.round((niceMax / ticks) * i);
+        const y = padding.top + innerH - (value / niceMax) * innerH;
+        ctx.beginPath();
+        ctx.moveTo(padding.left, y);
+        ctx.lineTo(width - padding.right, y);
+        ctx.stroke();
+        ctx.fillText(String(value), padding.left - 8, y);
+      }
+
+      if (!items.length) {
+        ctx.save();
+        ctx.fillStyle = '#888';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '15px DM Sans, sans-serif';
+        ctx.fillText('Add items to see your graph 📊', width / 2, height / 2);
+        ctx.restore();
+        return;
+      }
+
+      const gap = Math.max(8, innerW * 0.04);
+      const barW = Math.min(72, (innerW - gap * (items.length + 1)) / items.length);
+      const totalBarsW = items.length * barW + (items.length - 1) * gap;
+      let x = padding.left + (innerW - totalBarsW) / 2;
+
+      items.forEach((item) => {
+        const barH = Math.max(2, (item.qty / niceMax) * innerH);
+        const y = padding.top + innerH - barH;
+        const radius = Math.min(10, barW / 4);
+
+        // Bar
+        ctx.beginPath();
+        roundedTopRect(ctx, x, y, barW, barH, radius);
+        ctx.fillStyle = item.color;
+        ctx.fill();
+        ctx.strokeStyle = '#1A1A1A';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Value label
+        ctx.fillStyle = '#1A1A1A';
+        ctx.font = 'bold 12px DM Sans, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(String(item.qty), x + barW / 2, y - 4);
+
+        // X label
+        ctx.fillStyle = '#555';
+        ctx.font = '12px DM Sans, sans-serif';
+        ctx.textBaseline = 'top';
+        const label = item.name.length > 8 ? item.name.slice(0, 7) + '…' : item.name;
+        ctx.fillText(label, x + barW / 2, padding.top + innerH + 10);
+
+        x += barW + gap;
+      });
+
+      // Axes
+      ctx.strokeStyle = '#1A1A1A';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(padding.left, padding.top);
+      ctx.lineTo(padding.left, padding.top + innerH);
+      ctx.lineTo(width - padding.right, padding.top + innerH);
+      ctx.stroke();
+    }
+
+    function roundedTopRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h);
+      ctx.moveTo(x, y + h);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.lineTo(x + w - radius, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+      ctx.lineTo(x + w, y + h);
+      ctx.closePath();
+    }
+
+    function render() {
+      renderList();
+      renderChart();
+    }
+
+    itemForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = itemName.value.trim();
+      const qty = Math.max(1, Math.min(999, parseInt(itemQty.value, 10) || 1));
+      if (!name) return;
+
+      const existing = items.find(i => i.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.qty = Math.min(999, existing.qty + qty);
+      } else {
+        items.unshift({
+          id: uid(),
+          name: name.slice(0, 28),
+          qty,
+          color: palette[items.length % palette.length]
+        });
+      }
+
+      saveItems();
+      render();
+      itemForm.reset();
+      itemQty.value = 10;
+      itemName.focus();
+    });
+
+    inventoryList.addEventListener('click', (e) => {
+      const btn = e.target.closest('.del-btn');
+      if (!btn) return;
+      items = items.filter(item => item.id !== btn.dataset.id);
+      saveItems();
+      render();
+    });
+
+    // Redraw chart on resize
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderChart, 120);
+    });
+
+    // ---------- Contact form (mailto) ----------
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim() || 'Hello from the Invin website';
+      const message = document.getElementById('message').value.trim();
+
+      const body = `Hi Riko Studio,\n\n${message}\n\n— ${name}\n${email}`;
+      const mailto = `mailto:hello@rikostudio.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      formStatus.textContent = 'Opening your email app... if nothing happens, email us at hello@rikostudio.com.';
+      formStatus.classList.add('show');
+      window.location.href = mailto;
+      contactForm.reset();
+    });
+
+    // ---------- Footer year ----------
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- Initial render ----------
+    render();
+  </script>
+</body>
+</html>
