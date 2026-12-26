@@ -10,32 +10,33 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <nav class="nav">
-        <div class="nav-inner">
-            <a class="logo" href="#home" aria-label="Invin home">
-                <span class="logo-mark" aria-hidden="true">📦</span>
-                <span>Invin</span>
-            </a>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#home" aria-label="Invin home">
+        <span class="logo-mark" aria-hidden="true">📦</span>
+        <span>Invin</span>
+      </a>
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#about">About</a></li>
-                <li><a href="#features">Features</a></li>
-                <li><a href="#demo">Try it</a></li>
-                <li><a href="#studio">Riko Studio</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li class="mobile-cta"><a class="btn btn-primary" href="#demo">Try it free</a></li>
-            </ul>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#demo">Try it</a></li>
+        <li><a href="#studio">Riko Studio</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="mobile-cta"><a class="btn btn-primary" href="#demo">Try the demo</a></li>
+      </ul>
 
-            <div class="nav-cta-wrap">
-                <a class="btn btn-primary nav-cta" href="#demo">Try it for free</a>
-            </div>
-        </div>
-    </nav>
+      <div class="nav-cta-wrap">
+        <a class="btn btn-primary nav-cta" href="#demo">Try it free ✨</a>
+      </div>
+    </div>
+  </nav>
 
-    <!-- HERO -->
-     <header class="hero" id="home">
+  <!-- HERO -->
+  <header class="hero" id="home">
     <div class="container hero-grid">
       <div class="hero-copy">
         <span class="sticker hero-badge">✨ your stock, but make it smart</span>
@@ -55,14 +56,11 @@
         </div>
 
         <div class="hero-notes">
-          <span><span class="check">✓</span> No sign-in required</span>
-          <span><span class="check">✓</span> Stored on your device</span>
-          <span><span class="check">✓</span> 100% free</span>
         </div>
       </div>
 
       <div class="hero-visual" aria-label="Preview of the Invin inventory dashboard">
-        <div class="float-sticker float-a">100% FREE 🎉</div>
+        <div class="float-sticker float-a">100% FREE</div>
         <div class="float-sticker float-b">no login, ever</div>
         <div class="float-sticker float-c">📈</div>
 
@@ -107,7 +105,7 @@
   </header>
 
   <!-- MARQUEE -->
-   <div class="marquee" aria-hidden="true">
+  <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
       <span>NO SIGN IN</span><span class="star">✦</span>
       <span>100% FREE</span><span class="star">✦</span>
@@ -120,11 +118,11 @@
       <span>LOCAL STORAGE</span><span class="star">✦</span>
       <span>BUILT-IN GRAPHS</span><span class="star">✦</span>
       <span>MANAGE YOUR STOCK</span><span class="star">✦</span>
-      <span>MADE BY RIKO STUDIO</span><span class="star">✦</span>  
+      <span>MADE BY RIKO STUDIO</span><span class="star">✦</span>
     </div>
-   </div>
+  </div>
 
-   <!-- ABOUT -->
+  <!-- ABOUT -->
   <section class="about" id="about">
     <div class="container about-grid">
       <div class="about-visual">
@@ -164,5 +162,213 @@
       </div>
     </div>
   </section>
-</body>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="features-header">
+        <div>
+          <p class="section-label"><span class="dot" style="background:var(--blue);"></span> Features</p>
+          <h2 class="section-title">Everything you need. <span class="highlight">Nothing you don't.</span></h2>
+          <p class="section-lead">Simple tools that make managing stock feel less like a chore and more like a flex.</p>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon">💾</div>
+          <h3>Local-first storage</h3>
+          <p>Your data lives in your browser's local storage. No accounts, no servers, no weird stuff. It's yours.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Built-in graphs</h3>
+          <p>See your stock at a glance with clean, built-in charts. Spot what's low and what's popping, instantly.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Stupidly simple</h3>
+          <p>Add, update, and track items in seconds. No learning curve, no clutter &mdash; just the good stuff.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🫶</div>
+          <h3>Free forever</h3>
+          <p>100% free. No paywalls, no "premium" traps, no sign-up wall. Just open it and get to work.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="demo" id="demo">
+    <div class="container">
+      <p class="section-label"><span class="dot" style="background:var(--orange);"></span> Try it out</p>
+      <h2 class="section-title">A tiny taste of <span class="highlight">Invin.</span></h2>
+      <p class="section-lead">Add a few items below. It saves to your browser automatically &mdash; no sign-in, no cloud, just local magic.</p>
+
+      <div class="demo-wrap">
+        <div class="demo-grid">
+          <div class="demo-panel">
+            <h3>Your stock</h3>
+            <p class="sub">Add items and watch the graph update in real time.</p>
+
+            <form class="demo-form" id="itemForm">
+              <div class="field">
+                <label for="itemName">Item name</label>
+                <input id="itemName" type="text" placeholder="e.g. Sneakers" maxlength="28" required />
+              </div>
+              <div class="field">
+                <label for="itemQty">Quantity</label>
+                <input id="itemQty" type="number" min="1" max="999" value="10" required />
+              </div>
+              <button type="submit" class="btn-add">+ Add</button>
+            </form>
+
+            <ul class="inventory-list" id="inventoryList" aria-live="polite"></ul>
+          </div>
+
+          <div class="demo-panel">
+            <div class="chart-header">
+              <div>
+                <h3>Stock overview</h3>
+                <p class="sub" style="margin-bottom:0;">A built-in graph of your items.</p>
+              </div>
+              <div class="chart-legend"><span></span> Quantity</div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="stockChart" aria-label="Bar chart showing item quantities" role="img"></canvas>
+            </div>
+            <div class="demo-note">
+              <span class="nicon">💡</span>
+              <p><strong>Local storage demo:</strong> Your items are saved in this browser. Refresh the page &mdash; they'll still be here. No account needed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIKO STUDIO -->
+  <section class="studio" id="studio">
+    <div class="container">
+      <div class="studio-card">
+        <div class="studio-copy">
+          <p class="studio-label">✦ The team behind it</p>
+          <h2>Built with love by <span class="name">Riko Studio.</span></h2>
+          <p>
+            Invin is a project under <strong>Riko Studio</strong> &mdash; a creative crew that loves making useful things feel fun. We believe good tools don't have to be boring, complicated, or expensive. So we made one that isn't.
+          </p>
+          <div class="studio-pill-row">
+            <span class="studio-pill">🎨 Creative builds</span>
+            <span class="studio-pill">🛠️ Useful products</span>
+            <span class="studio-pill">✨ Good vibes</span>
+          </div>
+        </div>
+
+        <div class="studio-visual">
+          <div class="studio-spark spark-a">made with care</div>
+          <div class="studio-badge">
+            <span class="small">A project by</span>
+            <span class="big">Riko<br/>Studio</span>
+            <span class="tag">est. for the makers</span>
+          </div>
+          <div class="studio-spark spark-b">for the makers ✦</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <p class="section-label"><span class="dot" style="background:var(--mint);"></span> Contact</p>
+      <h2 class="section-title">Got a question? <span class="highlight">Let's talk.</span></h2>
+      <p class="section-lead">Ideas, feedback, or just want to say hi? Drop a message &mdash; we'd love to hear from you.</p>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Say hello to Riko Studio 👋</h3>
+          <p>We're always down to hear what you're building, what you need, or how Invin can be better for you.</p>
+
+          <div class="contact-detail">
+            <div class="cicon">📧</div>
+            <div class="ctext">
+              <span>Email</span>
+              <a href="mailto:rik.studi0.is@gmail.com">rik.studi0.is@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="cicon">📍</div>
+            <div class="ctext">
+              <span>Studio</span>
+              <p><a href="https://r4un4ksoni.github.io/RIKO/">Riko Studio, building on the internet</a></p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="cicon">💬</div>
+            <div class="ctext">
+              <span>Social(IG)</span>
+              <p><a href="https://www.instagram.com/studio_rik0/">@studio_rik0</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <form class="contact-form" id="contactForm">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" placeholder="Alex" required />
+            </div>
+            <div class="field">
+              <label for="email">Your email</label>
+              <input id="email" name="email" type="email" placeholder="alex@email.com" required />
+            </div>
+            <div class="field full">
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="What's this about?" />
+            </div>
+            <div class="field full">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us what's on your mind..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-pink">Send message 💌</button>
+              <span class="form-hint">This opens your email app with the message.</span>
+            </div>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo" aria-label="Invin">
+          <span class="logo-mark" aria-hidden="true">📦</span>
+          <span>Invin</span>
+        </div>
+        <span class="footer-tag">A project under <strong class="highlight">Riko Studio</strong></span>
+      </div>
+
+      <div class="footer-right">
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <p class="footer-copy">© <span id="year"></span> Invin. Made with ☕ &amp; chaos.</p>
+      </div>
+    </div>
+  </footer>
+  </body>
+  <script src="js/app.js"></script>
 </html>
